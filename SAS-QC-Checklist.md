@@ -1,5 +1,3 @@
-# SAS QC Checklist
-
 Reference: https://advance.phuse.global/display/WEL/Good+Programming+Practice+Guidance
 
 - check for missing values
