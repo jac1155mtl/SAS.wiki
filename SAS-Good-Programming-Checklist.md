@@ -1,5 +1,3 @@
-# SAS Good Programming Checklist
-
 ## Generally accepted standards
 Reference: https://advance.phuse.global/display/WEL/Good+Programming+Practice+Guidance
 
