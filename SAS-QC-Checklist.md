@@ -1,5 +1,7 @@
 # SAS QC Checklist
 
+Reference: https://advance.phuse.global/display/WEL/Good+Programming+Practice+Guidance
+
 - check for missing values
 - [check for duplicates] (https://github.com/jac1155mtl/SAS/blob/main/Macros/checkdups.sas)
 - make backup copy of program before updates
