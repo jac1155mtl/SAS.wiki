@@ -19,8 +19,9 @@ name:
 %let path = /folders/myfolders/cert;
 ```
 
-> N.B: the location of the path macro variable and the location of your downloaded SAS programs should be the same.
-> TIP: when you end your SAS session, the path macro variable in `cre8data.sas` resets. Run `libname.sas` from the cert folder to restore the libraries.
+> N.B. the location of the path macro variable and the location of your downloaded SAS programs should be the same.
+
+> Tip. when you end your SAS session, the path macro variable in `cre8data.sas` resets. Run `libname.sas` from the cert folder to restore the libraries.
 
 # CHAPTER 2 BASIC CONCEPTS
 ## 2.1 THE BASICS OF THE SAS LANGUAGE
@@ -57,14 +58,14 @@ there are two types of SAS statements:
 A SAS program consists of a sequence of steps. A program can be any combination of DATA or PROC steps. 
 
 ```sas
-title1 "June Billing";                      (1)
+title1 "June Billing";                                              (1)
 
 data work.junefee;
-    set cert.admitjune;                     (2)
+    set cert.admitjune;                                             (2)
     where age > 39;
-run;                                        (3)
+run;                                                                (3)
 
-proc print data = work.junefee;             (4)
+proc print data = work.junefee;                                     (4)
 run;
 ```
 
@@ -171,7 +172,7 @@ validvarname = V7|upcase|any
 [SAS documentation for VALIDVARNAME = ](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lesysoptsref/p124dqdk8zoqu3n1r4nsfqu5vx52.htm).
 ___
 
->N.B. If you use characters other than the ones that are valid when `VALIDVARNME=V7`, then you must express the variable name as a name literal (?) and set `VALIDVARNME=ANY`.
+> N.B. If you use characters other than the ones that are valid when `VALIDVARNME=V7`, then you must express the variable name as a name literal (?) and set `VALIDVARNME=ANY`.
 
 >CAUTION: The `VALIDVARNAME=ANY` system option enables compatibility with other DBMS variable naming conventions.
 
@@ -205,7 +206,7 @@ validmemname = compatible (default)|extend
 [SAS documentation for VALIDMEMNAME = ](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lesysoptsref/n10nwm6blrcrtmn0zdcwyxlwxfjh.htm).
 ___
 
->N.B. If `VALIDMEMNAME = EXTEND`, SAS dataset names must be written as a SAS name literal.
+> N.B. If `VALIDMEMNAME = EXTEND`, SAS dataset names must be written as a SAS name literal.
 
 >CAUTION: The `VALIDVMEMNAME = EXTEND` system option enables compatibility with other DBMS dataset naming conventions.
 
@@ -219,7 +220,7 @@ Use the `VALIDMEMNAME=EXTEND` system option when the characters in SAS dataset n
 ## 2.4 SAS DATASETS
 ### 2.4.1 OVERVIEW OF DATASETS
 
->Defn. A *SAS dataset* is a file that consists of two parts: a descriptor portion and a data portion. Sometimes a SAS dataset also points to one or more indezes, which enable SAS to locate rows in the data faster. Extended attributes are user-defined attributes that further define a SAS dataset.
+> Defn. A *SAS dataset* is a file that consists of two parts: a descriptor portion and a data portion. Sometimes a SAS dataset also points to one or more indezes, which enable SAS to locate rows in the data faster. Extended attributes are user-defined attributes that further define a SAS dataset.
 
 ### 2.4.2 DESCRIPTIOR PORTION
 
@@ -245,10 +246,10 @@ The descriptor portion of a SAS dataset contains information about the propertie
 The data portion of a SAS dataset is a collection of data values that are arranged in a rectangular table.
 
 ##### Observations (rows)
->Defn. *Observations* (also called rows) in the dataset are collections of data values that usually relate to a single object.
+> Defn. *Observations* (also called rows) in the dataset are collections of data values that usually relate to a single object.
 
 ##### Variables (columns)
->Defn. *Variables* (also called columns) in the dataset are collections of values that describe a particular characteristic.
+> Defn. *Variables* (also called columns) in the dataset are collections of values that describe a particular characteristic.
 
 ##### Missing values
 every variable and observation in a SAS dataset must have a value. if a data value is unknown for a particular observation, a missing value is recorded in the SAS dataset. A period (.) is the default value for a missing numeric value and a blank space is the default value for a missing character value.
@@ -259,13 +260,13 @@ An index is a separate file that you can create for a SAS data file in order to 
 ### 2.4.6 EXTENDED ATTRIBUTES
 Extended attributes are user-defined metadata that is defined for a dataset or for a variable.
 
->Tip. you can use PROC CONTENTS to display dataset and variable extended attributes.
+> Tip. you can use PROC CONTENTS to display dataset and variable extended attributes.
 
 [SAS documentation for PROC CONTENTS](https://documentation.sas.com/doc/en/proc/3.2/n1hqa4dk5tay0an15nrys1iwr5o2.htm).
 
 # CHAPTER 3 ACCESSING YOUR DATA
 ## 3.1 SAS LIBRARIES
->Defn. A *SAS library* is a collection of one or more SAS files, including SAS datasets, that are referenced and stored as a unit.
+> Defn. A *SAS library* is a collection of one or more SAS files, including SAS datasets, that are referenced and stored as a unit.
 
 ### 3.1.1 ASSIGNING LIBREFS
 Often the first step in setting up your SAS session is to define the libraries. you can use programming statements to assign library names.
@@ -290,15 +291,15 @@ libname libref engine “SAS-data-library”;
 [SAS documentation for LIBNAME statement](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lestmtsglobal/n1nk65k2vsfmxfn1wu17fntzszbp.htm).
 ___
 
->N.B. For SAS 9, the default engine is V9, which works in all operating environments.
+> N.B. For SAS 9, the default engine is V9, which works in all operating environments.
 
 the LIBNAME statement below assigns the libref CERT to the SAS library `C:\Users\Student1\cert` in the Windows environment (1). When the default engine is used, you do not have to specify it in the LIBNAME statement.
 
 ```sas
-libname cert “C:\Users\Student1\cert”;      (1)
+libname cert “C:\Users\Student1\cert”;                              (1)
 ```
 
->Tip. You can use multiple LIBNAME statements to assign as many librefs as needed.
+> Tip. You can use multiple LIBNAME statements to assign as many librefs as needed.
 
 ### 3.1.2 VERIFYING LIBREFS
 After assigning a libref, it is a good idea to check the log to verify that the libref has been assigned successfully.
@@ -310,7 +311,7 @@ The LIBNAME statement is global which means that the librefs remain in effect un
 After you assign a libref, you specify it as the first element in the two-level name for a SAS file (1).
 
 ```sas
-proc print data = cert.admit;               (1)
+proc print data = cert.admit;                                       (1)
 run;
 ```
 
@@ -319,7 +320,7 @@ run;
 ### 3.1.5 REFERENCING THIRD-PARTY DATA
 You can use the LIBNAME statement to reference not only SAS files but also files that were created with other software products, such as database management systems (DBMS).
 
->Defn. A *SAS engine* is a set of internal instructions that SAS uses for writing to and reading from files in a SAS library or a thrid-party database.
+> Defn. A *SAS engine* is a set of internal instructions that SAS uses for writing to and reading from files in a SAS library or a thrid-party database.
 
 SAS can read or write these files by using the appropriate engine for that file type.
 
@@ -351,27 +352,27 @@ run;
 [SAS documentation for PROC CONTENTS](https://documentation.sas.com/doc/en/proc/3.2/n1hqa4dk5tay0an15nrys1iwr5o2.htm).
 ___
 
-### 3.2.3 EXAMPLE: VIEW THE CONTENTS OF AN ENTIRE LIBRARY
+### 3.2.3 E.G. VIEW THE CONTENTS OF AN ENTIRE LIBRARY
 to view the contents of an entire library, specify the \_ALL\_ and NODS options in the PROC CONTENTS step (1).
 
 ```sas
-proc contents data = cert._all_ nods;       (1)
+proc contents data = cert._all_ nods;                               (1)
 run;
 ```
 
-### 3.2.4 EXAMPLE: VIEW DESCRIPTOR INFORMATION
+### 3.2.4 E.G. VIEW DESCRIPTOR INFORMATION
 to view the descriptor information for only a specific dataset, use the PROC CONTENTS step (1).
 
 ```sas
-proc contents data = cert.amounts;          (1)
+proc contents data = cert.amounts;                                  (1)
 run;
 ```
 
-### 3.2.5 EXAMPLE: VIEW DESCRIPTOR INFORMATION USING THE VARNUM OPTION
+### 3.2.5 E.G. VIEW DESCRIPTOR INFORMATION USING THE VARNUM OPTION
 by default, PROC CONTENTS lists variables alphabetically. to list variable names in the order of the logical position (or creation order) in the dataset, specify the VARNUM option in PROC CONTENTS (1).
 
 ```sas
-proc contents data = cert.amounts varnum;   (1)
+proc contents data = cert.amounts varnum;                           (1)
 run;
 ```
 
@@ -401,10 +402,10 @@ The following FILENAME statement temporarily associates the fileref EXERCISE wit
 When you associate a fileref with an individual external file, you specify the fileref in subsequent SAS statements and commands (2).
 
 ```sas
-filename exercise “C:\Users\Student1\cert\exercise.txt”;    (1)
+filename exercise “C:\Users\Student1\cert\exercise.txt”;            (1)
 
 proc import
-        datafile = exercise                                 (2)
+        datafile = exercise                                         (2)
         dbms = dlm
         out = work.exstress
         replace;
@@ -464,21 +465,21 @@ proc import
 
 [SAS documentation for PROC IMPORT](https://documentation.sas.com/doc/en/proc/3.2/n1qn5sclnu2l9dn1w61ifw8wqhts.htm)
 ___
-### 4.2.3 EXAMPLE: IMPORTING AN EXCEL FILE WITH AN XLSX EXTENSION
+### 4.2.3 E.G. IMPORTING AN EXCEL FILE WITH AN XLSX EXTENSION
 
 ```sas
-options validvarname=v7;                        (1)
+options validvarname=v7;                                            (1)
 
-proc import                                     (2)
+proc import                                                         (2)
         datafile = “C:\Users\Student1\cert\boots.xlsx”
         dbms = xlsx
         out = work.bootsales
         replace;
-    sheet = boot;                               (3)
-    getnames = yes;                             (4)
+    sheet = boot;                                                   (3)
+    getnames = yes;                                                 (4)
 run;
 
-proc contents data = work.bootsales;            (5)
+proc contents data = work.bootsales;                                (5)
 run;
 
 proc print data = work.bootsales;
@@ -491,17 +492,17 @@ run;
 4. Set the GETNAMES=YES statement to generate variable names from the first row of data.
 5. Use PROC CONTENTS to display the descriptor portion of the new SAS dataset.
 
-### 4.2.4 EXAMPLE: IMPORTING A DELIMITED FILE WITH A TXT EXTENSION
+### 4.2.4 E.G. IMPORTING A DELIMITED FILE WITH A TXT EXTENSION
 
 ```sas
 options validvarname=v7;
 
 proc import
         datafile = “C:\Users\Student1\cert\delimiter.txt”
-        dbms = dlm                              (1)
+        dbms = dlm                                                  (1)
         out = work.mydata
         replace;
-    delimiter = “&”;                            (2)
+    delimiter = “&”;                                                (2)
     getnames = yes; 
 run;
 
@@ -512,7 +513,7 @@ run;
 1. If the delimiter is a character other than TAB or CSV, then the specify DBMS=DLM.
 2. Specify an ampersand (&) for the DELIMITER= statement.
 
-### 4.2.5 EXAMPLE: IMPORTING A SPACE-DELIMITED FILE WITH A TXT EXTENSION
+### 4.2.5 E.G. IMPORTING A SPACE-DELIMITED FILE WITH A TXT EXTENSION
 
 ```sas
 options validvarname=v7;
@@ -523,7 +524,7 @@ proc import
         dbms = dlm
         out = work.states
         replace;
-    delimiter = “ “;                            (2)
+    delimiter = “ “;                                                (2)
     getnames = yes;
 run;
 
@@ -534,17 +535,17 @@ run;
 1. Specify the fileref and the location of the file. Specify the LRECL= system option if the file has a fixed-length format.
 2. Specify a blank value for the DELIMITER statement.
 
-### 4.2.6 EXAMPLE: IMPORTING A COMMA-DELIMITED FILE WITH A CSV EXTENSION
+### 4.2.6 E.G. IMPORTING A COMMA-DELIMITED FILE WITH A CSV EXTENSION
 
 ```sas
 options validvarname=v7;
 
 proc import
         datafile = “C:\Users\Student1\cert\boots.csv”
-        dbms = csv                                      (1)
+        dbms = csv                                                  (1)
         out = work.shoes
         replace;
-    getnames = no;                                      (2)
+    getnames = no;                                                  (2)
 run;
 
 proc print data = work.shoes;
@@ -554,15 +555,15 @@ run;
 1. Specify the input file. When the file type CSV, specify DBMS=CSV.
 2. Set GETNAMES=NO to not use the first row of data as variable names.
 
-### 4.2.7 EXAMPLE: IMPORTING A TAB-DELIMITED FILE 
+### 4.2.7 E.G. IMPORTING A TAB-DELIMITED FILE 
 
 ```sas
 proc import
         datafile = “C:\Users\Student1\cert\class.txt”
-        dbms = tab                                      (1)
+        dbms = tab                                                  (1)
         out = work.class
         replace;
-    delimiter = ’09’x;                                  (2)
+    delimiter = ’09’x;                                              (2)
 run;
 
 proc print data = work.class;
@@ -577,7 +578,7 @@ run;
 Before you read a complete external file, you can verify the code that reads the data by limiting the number of observations that SAS reads: use the OPTIONS statement with the OBS= option before the PROC IMPORT (1).
 
 ```sas
-options obs = 5;                                        (1)
+options obs = 5;                                                    (1)
 proc import
         datafile = “C:\Users\Student1\cert\boots.csv”
         dbms = csv
@@ -586,7 +587,7 @@ proc import
     getnames = no;
 run;
 
-proc print data = work.shoes;                           (2)
+proc print data = work.shoes;                                       (2)
 run; 
 ```
 
@@ -600,7 +601,7 @@ The messages in the log indicate that the PROC IMPORT step correctly accessed th
 To modify the PROC step to read the entire external file, restore the default value to the OBS= system option. To do this, set OBS=MAX and then resubmit the program (3).
 
 ```sas
-options obs = max;                                      (3)
+options obs = max;                                                  (3)
 proc import
         datafile = “C:\Users\Student1\cert\boots.csv”
         dbms = csv
@@ -642,26 +643,26 @@ run;
 - *SAS-dataset* in the SET statement is the name of the SAS dataset to be read.
 ___
 
-#### EXAMPLE: USING THE SET STATEMENT TO SPECIFY IMPORTED DATA
+#### E.G. USING THE SET STATEMENT TO SPECIFY IMPORTED DATA
 The DATA statement tells SAS to name the new dataset BOOTS and store it in the the temporary library WORK (1). The SET statement in the DATA step specifies the output data set from PROC IMPORT (2). You can use several statemetns in the DATA step to subset your data (3).
 
 ```sas
 proc import 
         datafile = “C:\certdata\boot.csv”
-        out = work.shoes                                (2)
+        out = work.shoes                                            (2)
         dbms = csv
         replace;
     getnames = no;
 run;
 
-data work.boots;                                        (1)
-    set work.shoes;                                     (2)
-    where var1 = “South America” or var1 = “Canada”;    (3)
+data work.boots;                                                    (1)
+    set work.shoes;                                                 (2)
+    where var1 = “South America” or var1 = “Canada”;                (3)
 run;
 ```
 
 ## 4.5 READING A SINGLE SAS DATASET TO CREATE ANOTHER
-### 4.5.1 EXAMPLE: READING A SAS DATASET
+### 4.5.1 E.G. READING A SAS DATASET
 
 The dataset CERT.ADMIT contains health information about patients in a clinic, their activity level, height and weight. Suppose you want to create a subset of the data: a small dataset containing data about all the men in the group who are older than 50.
 
@@ -670,15 +671,15 @@ To create the dataset, you first reference the library in which CERT.ADMIT is st
 Add a PROC PRINT to see the output of the created dataset (4).
 
 ```sas
-libname cert “C:\Users\Student\Cert\”;                  (1)
-libname men50 “C:\Users\Student\Cert\Men50”;            (2)
+libname cert “C:\Users\Student\Cert\”;                              (1)
+libname men50 “C:\Users\Student\Cert\Men50”;                        (2)
 
-data men50.males;                                       (3)
+data men50.males;                                                   (3)
     set cert.admit;
     where sex = “M” and age > 50;
 run;
 
-proc print data = men50.males;                          (4)
+proc print data = men50.males;                                      (4)
     title “Men Over 50”;
 run; 
 ```
@@ -689,8 +690,8 @@ You can specify the DROP= and KEEP= dataset options anywhere you name a SAS data
 - if you do need to reference a variable in the original dataset, you can specify the variable in the DROP= or KEEP= option in the DATA statement (2). When used in the DATA statement, the DROP= option simply drops the variables from the new dataset. However, they are still read from the original dataset and are available within the DATA step (3).
 
 ```sas
-data cert.drug1h(drop=placebo);                         (2)
-    set cert.cltrials(drop=triglyc uric);               (1)
+data cert.drug1h(drop=placebo);                                     (2)
+    set cert.cltrials(drop=triglyc uric);                           (1)
     if placebo = “YES”;
 run;
 
@@ -750,17 +751,17 @@ To read in a workbook, create a libref to point to the workbook’s location (1)
 Use the SET statement to indicate which worksheet in the Excel file you want to read (2).
 
 ```sas
-libname certxl xlsx “C:\Users\Student1\cert\exercise.xlsx”;                 (1)
+libname certxl xlsx “C:\Users\Student1\cert\exercise.xlsx”;         (1)
 
 data work.stress;
-    set certxl.activitylevels;                          (2)
+    set certxl.activitylevels;                                      (2)
 run;
 ```
 
 ##### NAME LITERALS
 Name literals are required with the XLSX engine only when the worksheet name contains a special character or spaces. 
 
->Defn. A SAS *name literal* is a name token that is expressed as a string within quotation marks, followed by the uppercase or lowercase letter *n*. 
+> Defn. A SAS *name literal* is a name token that is expressed as a string within quotation marks, followed by the uppercase or lowercase letter *n*. 
 
 In the case of Excel files, the name literal tells SAS to allow special character \$ in the dataset name (1).
 
@@ -768,7 +769,7 @@ In the case of Excel files, the name literal tells SAS to allow special characte
 libname certxl xlsx “C:\Users\Student1\cert\stock.xlsx”;
 
 data work.bstock;
-    set certxl.’boots stock$’n;                         (1)
+    set certxl.’boots stock$’n;                                     (1)
 run;
 
 proc print data = work.bstock;
@@ -825,7 +826,7 @@ With an OUTPUT statement, your program now writes a single observation to output
 ```sas
 data work.usa5;
     set cert.usa(keep=manager wagerate);
-    if _n_ = 5 then output;                             (1)
+    if _n_ = 5 then output;                                         (1)
 run;
 
 proc print data = work.usa5;
@@ -837,12 +838,304 @@ Suppose your DATA statement contains two dataset names, and you include an outpu
 ```sas
 data work.empty work.full;
     set cert.usa;
-    output work.full;                                   (1)
+    output work.full;                                               (1)
 run;
 ```
 
-# CHAPTER 99 GOOD PROGRAMMING PRACTICE
+# CHAPTER 5 IDENTIFYING AND CORRECTING SAS LANGUAGE ERRORS
+## 5.1 ERROR MESSAGES
+### 5.1.1 TYPES OF ERRORS
+SAS can detect several types of errors. Here are two common ones:
+- syntax errors: they occur when program statements do not conform to the rules of the SAS language
+- semantic errors: they occur when you specify a language element that is not valid for a particular usage
 
+### 5.1.2 SYNTAX ERRORS
+When you submit a progra, SAS scans each statement for syntax errors, and then execute the step if no syntax errors are found, and repeats the process. Syntax errors, such as misspelled keywords, generally prevent SAS from executing the step in which the error occurred.
+
+When a program that contains an error is submitted, messages about the error appear in the SAS log with the following:
+- displays the word ERROR
+- identifies the possible location of the error
+- gives and explanation for the error
+
+### 5.1.3 E.G. SYNTAX ERROR MESSAGES
+The following program contains a syntax error:
+```sas
+data work.admitfee;
+    set cert.admit;
+run;
+
+proc prin data = work.admitfee;                                     (1)
+    var id name actlevel fee;
+run;
+```
+(1) the SAS keyword PRINT in PROC PRINT is spelled incorrectly. As a result, the PROC step fails.
+
+> Tip. Errors in your statements or data might not be evident when you look at results in the Results viewer. Review the messages in the SAS log each time you submit a SAS program.
+
+In addition to correcting spelling mistakes, you might need to resolve other common syntax errors such as:
+- missing RUN statement
+- missing semicolon
+- unbalanced quotation mark
+
+You might also need to correct a semantic error such as:
+- invalid option
+
+## 5.2 CORRECTING COMMON ERRORS
+### 5.2.1 THE BASICS OF ERROR CORRECTION
+To correct simple errors, type over the incorrect text, delete the text or insert text. 
+
+### 5.2.2 RESUBMITTING A REVISED PROGRAM
+After correcting your program, you can resubmit it.
+
+### 5.2.3 THE BASICS OF LOGIC ERRORS
+#### THE PUTLOG STATEMENT
+> Defn. A *logic error* occurs when the program statement execute, but produce incorrect results.
+
+Because no notes are written to the log, logic errors are often difficult to detect. Use the PUTLOG statement in the DATA step to write message to the SAS log to help identify logic errors.
+
+___
+##### Syntax. PUTLOG statement
+```sas
+putlog "message";
+```
+- *message* specifies the message you want to write to the SAS log. It can include character literals, variable names, formats and pointer controls.
+
+> N.B. You can precede you message text with WARNING, MESSAGE or NOTE to better identify the output in the log.
+___
+
+The PUTLOG statement can be used be used to write to the SAS log in both batch and interactive modes. If an external file is open for output (e.g. using a DATA step to create an Excel worksheet), use the PUTLOG statement to ensure that debugging messages are written to the SAS log and not the external file.
+
+#### TEMPORARY VARIABLES
+The temporary variables \_N\_ and \_ERROR\_ can be helpful when you debug a DATA step:
+
+- \_N\_: the number of times the DATA step interates
+    - debugging use: displays debugging messages for a specified number of iterations of the DATA step
+- \_ERROR\_: initialized to 0, set to 1 when an error occurs
+    - debugging use: displays debugging messages when an error occurs
+
+#### E.G. THE DATASET PRODUCES WRONG RESULTS BUT THERE ARE NO ERROR MESSAGES
+The program below is designed to select students whose average score is below 70. Although the program procedures incorrect results, there are no error messages in the SAS log.
+
+```sas
+data work.grades;
+    set cert.class;
+
+    homework = homework * 2;
+    averageScore = mean(score1 + score2 + score3 + homework);
+
+    if averageScore < 70;
+run;
+```
+
+A glance at the dataset shows that there should be students whose mean scores are below 70. Use the PUTLOG statement to determine where the DATA step received incorrect instructions (1):
+
+```sas
+data work.grades;
+    set cert.class;
+
+    homework = homework * 2;
+    averageScore = mean(score1 + score2 + score3 + homework);       (2)
+
+    putlog name= score1= score2= score3= homework= averagescore=;   (1)
+
+    if averageScore < 70;
+run;
+```
+
+Looking at the SAS log, you can see the result of the PUTLOG statement. The values of AVERAGESCORE are incorrect. They are above the available maximum grade.
+
+There is a syntax error in the line that computes AVERAGESCOR: instead of commas separating the four score variables in the MEAN function, there are plus signs (2). Since functions can contain arithmetic expressions, SAS simply added the four variables together, as instructed, and computed the mean of a single number. You can fix the error, replace the plus signs in the MEAN function with commas (3), remove the PUTLOG statement and use a PROC PRINT statement to view your results.
+
+```sas
+data work.grades;
+    set cert.class;
+
+    homework = homework * 2;
+    averageScore = mean(score1, score2, score3, homework);          (3)
+
+    if averagescore < 70;
+run;
+
+proc print data = work.grades;
+run;
+```
+
+### 5.2.4 PUT STATEMENT
+#### SYNTAX
+When the source of the program error is not apparent, you can use the PUT statement to examine variable values and to print your own message in the log. For diagnostic purposes, you can use IF-THEN/ELSE statements to conditionally check for values.
+
+___
+##### Syntax. PUT statement
+
+```sas
+put specification(s);
+```
+
+- *specification(s)* specifies what is written, how it is written and where it is written. 
+___
+
+#### E.G. USING THE PUT STATEMENT
+
+```sas
+data work.test;
+    set cert.loan01;
+
+         if code = '1' then type = 'variable';
+    else if code = '2' then type = 'fixed';
+    else                    type = 'unknown';
+
+    if type = 'unknown' then put 'My NOTE: invalid value: ' code=;  (4)
+run;
+````
+
+If TYPE contains the value `unknown` then the PUT statement writes a message to the log (4).
+
+#### E.G. CHARACTER STRINGS
+You can use a PUT statement to specify a character string to identify your message in the log (5):
+
+```sas
+data work.loan01;
+    set cert.loan;
+
+         if code = '1' then type = 'variable';
+    else if code = '2' then type = 'fixed';
+    else                    type = 'unknown';
+
+    put 'MY NOTE: The condition was met.';                          (5)
+run;
+```
+
+#### E.G. DATA SET VARIABLES
+You can use a PUT statement to specify one or more dataset variables to be examined for that iteration of the DATA step (6).
+
+> N.B. When you write a variable in the PUT statement, only its value is written to the log. To write both the variable name and its value to the log, add an equal sing to the variable name (6).
+
+```sas
+data work.loan01;
+    set cert.loan;
+
+         if code = '1' then type = 'variable';
+    else if code = '2' then type = 'fixed';
+    else                    type = 'unknown';
+
+    put 'MY NOTE: Invalid Value: ' code= type=;                     (6)
+```
+
+#### E.G. CONDITIONAL PROCESSING
+YOu can use a PUT statement with conditional processing to flag program errors or data that is out of range (7).
+
+```sas
+data work.newcalc;
+    set cert.loan;
+
+    if rate > 0 then interest = amount * (rate/12);
+    else put 'DATA ERROR: ' rate= _n_=;                             (7)
+run;
+```
+
+### 5.2.5 MISSING RUN STATEMENT
+Each step in a SAS program is compiled and executed independently from every other step. As a step is compiled, SAS recognizes the end of the current step when it encounters one of the following:
+- a DATA or PROC statement, which indicates the beginning of a new step
+- a RUN or QUIT statement, which indicates the end of the current step
+
+> N.B. The QUIT statement ends some SAS procedures.
+
+```sas
+data work.admitfee;
+    set cert.admit;
+
+proc print data = work.admitfee;
+    var id name actlevel fee;
+                                                                    (8)
+```
+
+(8) The RUN statement is necessary at the end of the last step. If the RUN statement is omitted from the last step, the program might not complete processing and might produce unexpected results.
+
+> N.B. Although omitting a RUN statement is not technically an error it can produce unexpected results. A best practice is to always end a step with a RUN statement.
+
+### 5.2.6 MISSING SEMICOLON
+One of the most common errors is a missing semicolon at the end of a statement (9).
+
+```sas
+data work.admitfee;
+    set cert.admit;
+run;
+
+proc print data = work.admitfee                                     (9)
+    var id name actlevel fee;
+run;
+```
+When you omit a semicolon, SAS reads the statement that lacks the semicolon, along with the following statement, as one long statement.
+
+### 5.2.7 CORRECTING THE ERROR: MISSING SEMICOLON
+1. Find the statement that lacks the semicolon. You can usually find it by looking at the underscored keyword in the error message and working backward.
+2. Add a semicolon in the appropriate location.
+3. Resubmit the corrected program.
+4. Check the SAS log again to make sure there are no other errors.
+
+### 5.2.8 UNBALANCED QUOTATION MARKS
+Some syntax errors such as the missing quotation mark (10) causes SAS to misinterpret the statements in your program.
+
+```sas
+data work.admitfee;
+    set cert.admit;
+    where actlevel = 'HIGH;                                         (10)
+run;
+
+proc print data = work.admitfee;
+    var id name actlevel fee;
+run;
+```
+
+When the program is submitted, SAS is unable to resolve the DATA step. Sometimes a warning appears in the SAS log that indicates the following:
+- a quoted string has become too long
+- a statement that contains quotation marks is ambiguous because of invalid options or unquoted text.
+
+When you have unbalanced quotation marks, SAS is often unable to detect the end of the statement in which it occurs. Simply add the balancing quotation mark and resubmit the program. However, in some environments, this technique usually does not correct the error. SAS still considers the quotation marks to be unbalanced.
+
+Therefore, you need to resolve the unbalanced quotation mark by canceling the submitted statements before you recall, correct and resubmit the program.
+
+### 5.2.9 CORRECTING THE ERROR IN THE WINDOWS OPERATING ENVIRONMENT
+N/A
+
+### 5.2.10 CORRECTING THE ERROR IN THE UNIX ENVIRONMENT
+N/A
+
+### 5.2.11 CORRECTING THE ERROR IN THE Z/OS OPERATING ENVIRONMENT
+1. Submit an asterisk followed by a single quotation mark, a semicolon, and a RUN statement.
+
+```sas
+    *'; run;
+```
+
+2. Delete the line that contains the asterisk followed by a single quotation mark, a semicolon, and a RUN statement.
+3. Insert the missing quotation mark in the appropriate place.
+4. Submit the corrected program.
+
+> Tip. You can also use the above method in teh Windows and UNIX operating environments.
+
+### 5.2.12 SEMANTIC ERROR: INVALID OPTION
+An invalid option error occurs when you specify an optin that is not valid in a particular statement (11).
+
+```sas
+data work.admitfee;
+    set cert.admit;
+    where weight > 180 and (actlevel = 'MOD' or actlevel = 'LOW');
+run;
+
+proc print data = cert.admit keylabel;                              (11)
+    label actlevel = 'Activity Level';
+run;
+```
+
+When a SAS statement that contains an invalid option is submitted, a message appears in the SAS log indicating that the option is not valid or not recognized.
+
+### 5.2.13 CORRECTING THE ERROR: INVALID OPTION
+1. Remove or replace the invalid option, and check your statement syntax as needed.
+2. Resubmit the corrected program.
+3. Check the SAS log again to make sure there are no more errors.
+
+# CHAPTER 99 GOOD PROGRAMMING PRACTICE
 1. Always use two-level names for the SAS datasets, even those in the WORK library.
 2. After creating a new libref, always use PROC CONTENTS to describe the contents of the library
 
@@ -856,7 +1149,6 @@ run;
 3. Before reading a complete external file, verify the code that reads the data by limiting the number of observations that SAS reads
 
 ```sas
-
 filename boots “C:\Users\Student1\cert\boots.csv”;
 
 options obs = 5;
@@ -908,3 +1200,19 @@ run;
 proc print data = work.bstock;
 run;
 ```
+
+5. Errors in your statements or data might not be evident when you look at results in the Results viewer. Review the messages in the SAS log each time you submit a SAS program.
+
+6. Although omitting a RUN statement is not technically an error it can produce unexpected results. A best practice is to always end a step with a RUN statement.
+
+7. How to fix an unbalanced quotation mark when simply correcting in the program does not resolve.
+
+- Submit an asterisk followed by a single quotation mark, a semicolon, and a RUN statement.
+
+```sas
+    *'; run;
+```
+
+- Delete the line that contains the asterisk followed by a single quotation mark, a semicolon, and a RUN statement.
+- Insert the missing quotation mark in the appropriate place.
+- Submit the corrected program.
