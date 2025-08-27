@@ -1458,9 +1458,9 @@ Column totals appear at the end of the report in the same format as the values o
 
 > Note. If you specify the same variable in the VAR statement and the SUM statement, you can omit the variable name in the VAR statement.
 
-:::{.callout-note}
-If you specify the same variable in the VAR statement and the SUM statement, you can omit the variable name in the VAR statement.
-:::
+> [!NOTE]
+> If you specify the same variable in the VAR statement and the SUM statement, you can omit the variable name in the VAR statement.
+
 
 ### 6.5.2 CREATING SUBTOTALS FOR VARIABLE GROUPS
 You might also want to group and subtotal numeric variables. You group variables using the BY statement. SAS calls these groups BY groups. You can use the SUM statement to create a subtotal value for variables in the group.
