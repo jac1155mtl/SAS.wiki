@@ -1135,6 +1135,437 @@ When a SAS statement that contains an invalid option is submitted, a message app
 2. Resubmit the corrected program.
 3. Check the SAS log again to make sure there are no more errors.
 
+# CHAPTER 6 CREATING REPORTS
+## 6.1 CREATING A BASIC REPORT
+To produce a simple list report, you first reference the library where your SAS dataset is stored. You can also set system options to control the appearance of your reports. Then you submit a PROC PRINT step.
+
+___
+##### Syntax. PROC PRINT step
+
+```sas
+proc print data=sas-dataset;
+run;
+``` 
+
+- *SAS-dataset* is the name of the SAS dataset to be printed.
+___
+
+```sas
+libname cert "C:\Users\Student1\Cert";
+
+proc print data = cert.therapy;
+run;
+```
+
+Notice the layout of the default report:
+- all observations and variables in the dataset are printed
+- a column of observation numbers appears on the far left
+- variable and observations appear in the order in which they occurr in the dataset.
+
+## 6.2 SELECTING VARIABLES
+### 6.2.1 THE VAR STATEMENT
+You can select and control the order in which variables appear in a PROC PRINT report by using a VAR statement.
+
+___
+##### Syntax. VAR statement
+
+```sas
+var variables(s);
+```
+
+- *variable(s)* is one or more variable names, separated by blanks.
+___
+
+The following VAR statement specifies that only the variables AGE, HEIGHT, WEIGHT and FEE be printed, in that order (1):
+
+```sas
+proc print data = cert.admit;
+    var age height weight fee;                                      (1)
+run; 
+```
+
+### 6.2.2 REMOVING THE OBS COLUMN
+In addition to selecting variables, you can suppress observation numbers. 
+
+To remove the OBS column, specify the NOOBS option in the PROC PRINT statement (2).
+
+```sas
+proc print data = cert.admit noobs;
+    var age height weight fee;                                      (2)
+run; 
+```
+
+## 6.3 IDENTIFYING OBSERVATIONS
+### 6.3.1 USING THE ID STATEMENT IN PROC PRINT
+The ID statement identifies observations using variable values such as an identification number, instead of observation numbers.
+
+___
+##### Syntax. ID statement in the PRINT procedure
+
+```sas
+id variable(s);
+```
+
+- *variable(s)* specifies one or more variables to print whose value is used instead of observation number at the begiining of each row of the report.
+___
+
+### 6.3.2 E.G. ID STATEMENT
+The OBS column in the output is replaced with teh variable values for IDNUMB and LASTNAME (3).
+
+```sas
+proc print data = cert.reps;
+    id idnum lastname;                                              (3)
+run;
+```
+
+### 6.3.3 E.G. ID AND VAR STATEMENTS
+You can use the ID and VAR statements together to control which variables are printed and in which order. If a variable in the ID statement also appears in the VAR statement, the output contains two columns for that variable.
+
+```sas
+proc print data = cert.reps;
+    id idnum lastname;
+    var idnum sex jobcode salary;
+run;
+```
+
+### 6.3.4 SELECTING OBSERVATIONS
+By default, a PROC PRINT step lists all the observations in a dataset. You can control which observations are printed by adding a WHERE statement to your PROC PRINT step (4). If multiple WHERE statements are issued, only the last statement is processed;
+
+___
+##### Syntax. WHERE statement
+
+```sas
+where where-expression;
+```
+
+- *where-expression* specifies a condition for selecting observations.
+___
+
+```sas
+proc print data = cert.admit;
+    var age height weight fee;
+    where age > 30;                                                 (4)
+run;
+```
+
+### 6.3.5 SPECIFYING WHERE EXPRESSIONS
+In the WHERE statement, you can specify any variable in the SAS dataset, not just the variables that are specified in the VAR statement. The WHERE statement works for both character and numeric variables. 
+
+You use the following comparison operators to express a condition in the WHERE statement:
+|SYMBOL        |MEANING                                                       |SAMPLE PROGRAM CODE               |
+|---           |---                                                           |---                               |
+|= or eq       |equal to                                                      |`where name = 'Jones, C.';`       |
+|^= or ne      |not equal to                                                  |`where temp ne 212;`              |
+|\> or gt      |greater than                                                  |`where income > 20000;`           |
+|< or lt       |less than                                                     |`where partno lt "BG05";`         |
+|\>= or ge     |greater than or equal to                                      |`where id >= '1543';`             |
+|<= or le      |less than or equal to                                         |`where pulse le 85;`              |
+|? or contains |includes the specified substring                              |`where firstname ? 'Jon';`        |
+|& or and      |if both expressions are true, the compound expression is true |`where age <= 55 and pulse > 75;` |
+|\| or or      |if either expressions is true, the compound expression is true|`where area = 'A' or region = 'S'`|
+
+### 6.3.6 USING THE CONTAIN OPERATOR
+The CONTAINS operator selects observations that includes the specified substring.
+
+### 6.3.7 SPECIFYING COMPOUND WHERE EXPRESSIONS
+You can also use WHERE statements to select observations that meet multiple conditions. To link a sequence of expressions into compound expressions, you use logical operators.
+### 6.3.8 E.G. WHERE STATEMENTS
+- You can use compound expressions linke these in your WHERE statements:
+
+```sas
+where age <=55 and pulse > 75;
+where area = 'A' or region = 'S';
+where ID > '1050' and state = 'NC';
+```
+
+- When you test for multiple value of the same variable, you specify the variable in each expression:
+
+```sas
+where actlevel = 'LOW' or actlevel = 'MOD';
+where fee = 124.80 or fee = 178.20;
+```
+
+- You can use the IN operator as a convenient alternative:
+
+```sas
+where actlevel in ('LOW', 'MOD');
+where fee in (124.80, 178.20);
+```
+
+- To control how compound expressions are evaluated, you can use parentheses: 
+
+```sas
+where (age <= 55 and pulse > 75) or area = 'A';
+where age <= 55 and (pulse > 75 or area = 'A');
+```
+
+### 6.3.9 USING SYSTEM OPTIONS TO SPECIFY OBSERVATIONS
+SAS system options set the preferences for a SAS session. You can use the FIRSTOBS= and OBS= options in an OPTIONS statement to specify the observations to process from SAS datasets.
+
+___
+##### Syntax. FIRSTOBS= and OBS= options in an OPTIONS statement
+
+```sas
+firstobs=n
+obs=n
+```
+
+- for FIRSTOBS=, *n* specifies the number of the *first* observation to process. By default, FIRSTOBS=1;
+- for OBS=, *n* specifies the number of the *last* observation to process. By default, OBS=MAX.
+___
+
+To reset the number of the last observation to process, you can specify the default value of OBS= in the OPTIONS statement.
+
+```sas
+options obs = max;
+```
+
+> CAUTION: Each of these options applies to every input dataset that is used in a program or a SAS process because a sytem option sets the preference for the SAS session.
+
+### 6.3.10 E.G. FIRSTOBS= AND OBS= OPTIONS
+
+```sas
+options firstobs = 10;                                              (5)
+
+proc print data = cert.heart;
+run;
+```
+
+The FIRSTOBS=10 option enables SAS to read the 10th observation of the dataset first and read through the last observation (5).
+
+```sas
+options firstobs = 1 obs = 10;                                      (6)
+
+proc print data = cert.heart;
+run;
+```
+
+The FIRSTOBS=1 option resets the FIRSTOBS= option to the default value and reads the first observations in the dataset. When you specify OBS=10 in the OPTIONS statement, SAS reads through the 10th observation.
+
+```sas
+options firstobs = 10 obs = 15;                                       (7)
+
+proc print data = cert.heart;
+run;
+```
+
+When you set FIRSTOBS=10 and OBS=15, the program processes only observations 10 through 15 (7).
+
+### 6.3.11 USING FIRSTOBS= AND OBS= FOR SPECIFIC DATASETS
+Using the FIRSTOBS= or OBS= system options determines the first or last observation, respectively, that is read for all steps for the duration of your current SAS session or unitl you change the setting. However, you can still do the following:
+- override these options to a specific dataset only
+- apply these options to a specific dataset only
+
+To affect any single file, use FIRSTOBS= or OBS= as dataset options instead of using them as system options.
+
+> Tip. A FIRSTOBS= or OBS= specification from a dataset option overrides the corresponding FIRSTOBS= or OBS= system option, but only for that DATA step.
+
+### 6.3.12 E.G. FIRSTOBS= AND OBS= AS DATASET OPTIONS
+As shown in the previous example (7), the program processes only observations 10 through 15, for a total of 6 observations.
+
+You can create the same output by specifying FIRSTOBS= and OBS= as dataset options, as follows. The dataset options override the system options for this instance only (8).
+
+```sas
+options firstobs = 10 obs = 15;
+proc print data = clinic.heart(firstobs=20 obs=30);                 (8)
+run;
+```
+
+## 6.4 SORTING DATA
+### 6.4.1 THE SORT PROCEDURE
+By default, PROC PRINT lists observations in the order in which they appear in your dataset. To sort your report based on valies of a variable, you must use PROC SORT to sort your data before unsing the PRINT procedure to create reports from the data.
+
+The SORT procedure does the following:
+- rearranges the observations in a SAS dataset
+- creates a new SAS dataset that contains the rearranged observations
+- replaces the original SAS dataset by default
+- can sort on multiples variables
+- can sort in ascending or descending order
+- treats missing values as the smallest possible values
+
+> N.B. PROC SORT does not generate printed output.
+
+___
+##### Syntax. PROC SORT step
+
+```sas
+proc sort data = SAS-dataset <out=SAS-dataset>;
+    by <descending> by-variable(s);
+run;
+```
+
+- the *DATA=* option specifies the dataset to be read
+- the *OUT=* option creates an output dataset that contains the data in sorted order
+- the *by-variable(s)* in the required BY statement specifies one or more variables whose values are used to sort the data
+- the *DESCENDING* option in the BY statement sorts observations in descending order. If you have more than one variable in the BY statement, DESCENDING applies only to the variable that immediately follows it.
+___
+
+> CAUTION: If you do use the OUT= option, PROC SORT overwrites the dataset that is specified in the DATA= option.
+
+### 6.4.2 E.G PROC 
+
+```sas
+proc sort data = cert.admit out = work.wgtadmit;                    (9)
+    by weight age;
+run;
+
+proc print data = work.wgtadmit;
+    var weight age height fee;
+    where age > 30;
+run;
+```
+
+The PROC SORT step sorts the permanent SAS dataset CERT.ADMIT by the values of AGE within values of WEIGHT. The OUT= option creates the temporary SAS dataset WORKWGTADMIT (9).
+
+Adding the DESCENDING option to the BY statement sort observations in ascending order of AGE within descending order of WEIGHT (10).
+
+```sas
+proc sort data = cert.admit out = work.wgtadmit;                    (10)
+    by descending weight age;
+run;
+
+proc print data = work.wgtadmit;
+    var weight age height fee;
+    where age > 30;
+run;
+```
+
+## 6.5 GENERATING COLUMN TOTALS
+### 6.5.1 THE SUM STATEMENT
+To produce column totals for numeric variables, you cna list the variables to be summed in a SUM statement in your PROC PRINT step
+
+___
+##### Syntax. SUM statement
+
+```sas
+sum variables(s);
+```
+
+- *variable(s)* is one or more numeric variable names, separated by blanks
+___
+
+The SUM statement in the following PROC PRINT step requests column totlas for the variable BALANCEDUE (11):
+
+```sas
+proc print data = cert.insure;
+    var name policy balancedue;
+    where pctinsured < 100;
+    sum balancedue;                                                 (11)
+run;
+```
+
+Column totals appear at the end of the report in the same format as the values of the variables.
+
+> Note. If you specify the same variable in the VAR statement and the SUM statement, you can omit the variable name in the VAR statement.
+
+:::{.callout-note}
+If you specify the same variable in the VAR statement and the SUM statement, you can omit the variable name in the VAR statement.
+:::
+
+### 6.5.2 CREATING SUBTOTALS FOR VARIABLE GROUPS
+You might also want to group and subtotal numeric variables. You group variables using the BY statement. SAS calls these groups BY groups. You can use the SUM statement to create a subtotal value for variables in the group.
+
+___
+##### Syntax. BY statement in the PRINT procedure
+
+```sas
+by <descending> by-variable1 <...<descending><by-variablen>> <notsorted>;
+```
+
+- *by-variable* specifies a variable that the procedure uses to form BY groups. You can specify more than one variable, separated by blanks
+- the DESCENDING option specifies that the dataset is sorted in descending order by the variable that immediately follows
+- the NOTSORTED option specifies that the observations in the dataset that have the same BY values are group together but are not necessarily sorted in alphabetical or numeric order.
+___
+
+> Note. THE NOTSORTED option applies to all of the varaibles in the BY statement.
+
+When you sort the dataset, you must used the same BY variable in PROC SORT as you do in PROC PRINT.
+
+### 6.5.3 E.G. SUM STATEMENT
+The following example uses the SUM statement and the BY statement to generate subtotals for each BY group and a sum of all the subtotals of the FEE variable.
+
+```sas
+proc sort data = cert.admit out = work.activity;
+    by actlevel;
+run;
+
+proc print data = work.activity;
+    var age height weight fee;
+    where age > 30;
+    sum fee;
+    by actlevel;
+run;
+```
+
+### 6.5.4 CREATING A CUSTOMIZED LAYOUT WITH BY GROUPS AND ID VARIABLES
+In the previous example, you might have noticed the redundant information for the BY-variable. In the PROC PRINT the BY variable ACTLEVEL is identified both before the BY group and for the subtotal.
+
+To show the BY variable heading only once, use an ID statement and a BY statement together with the SUM statement. Here are the results when an ID statement specifies the same variable as the BY statement:
+- the OBS column is suppressed
+- the ID or BY variable is printed in the left-most column
+- each ID or BY value is printed only at the start of each BY group and on the line that contains that group's subtotal
+
+### 6.5.5 E.G. ID, BY AND SUM STATEMENTS
+
+```sas
+proc sort data = cert.admit out = work.activity;
+    by actlevel;
+run;
+
+proc print data = work.activity;
+    var age height weight fee;
+    where age > 30;
+    sum fee;
+    by actlevel;
+    id actlevel;
+run;
+```
+
+### 6.5.6 CREATING SUBTOTALS ON SEPARATE PAGES
+As another enhacement to your PROC PRINT report, you can request that each BY group be printed on a separate page by using the PAGEBY statement.
+
+___
+##### Syntax. PAGEBY statement
+
+```sas
+pageby by-variable;
+```
+
+- *by-variable* identifies a variable that appears in the BY statement in the PROC PRINT step. PROC PRINT begins printing a new page if the value of the BY variable changes or if the value of any BY variable that precedes it in the BY statement changes.
+___
+
+> Note. The variable specified in the PAGEBY statement must also be specified in the BY statement in the PROC PRINT step.
+
+### 6.5.7 E.G. PAGEBY STATEMENT
+The following example used the PAGEBY statement to print the BY groups for the variable ACTLEVEL on separate pages (12).
+
+```sas
+proc sort data = cert.admit out = work.activity;
+    by actlevel;
+run;
+
+proc print data = work.activity;
+    var age height weight fee;
+    where age > 30;
+    sum fee;
+    by actlevel;
+    id actlevel;
+    pageby actlevel;                                                (12)
+run;
+```
+## 6.6 SPECIFYING TITLES AND FOOTNOTES IN PROCEDURE OUTPUT
+### 6.6.1 TITLE AND FOOTNOTE STATEMENTS
+
+### 6.6.2 E.G. CREATING TITLES
+### 6.6.3 E.G. CREATING FOOTNOTES
+### 6.6.4 MODIFYING AND CANCELING TITLES AND FOOTNOTES
+## 6.7 ASSIGNING DESCRIPTIVE LABELS
+### 6.7.1 TEMPORARILY ASSIGNING LABELS TO VARIABLES
+### 6.7.2 E.G. USING THE LABEL OPTION IN THE PROC PRINT STATEMENT
+### 6.7.3 E.G. USING MULTIPLE LABEL STATEMENTS
+### 6.7.4 E.G. USING A SINGLE LABEL STATEMENT
+## 6.8 USING PERMANENTLY ASSIGNED LABELS
+
 # CHAPTER 99 GOOD PROGRAMMING PRACTICE
 1. Always use two-level names for the SAS datasets, even those in the WORK library.
 2. After creating a new libref, always use PROC CONTENTS to describe the contents of the library
@@ -1216,3 +1647,5 @@ run;
 - Delete the line that contains the asterisk followed by a single quotation mark, a semicolon, and a RUN statement.
 - Insert the missing quotation mark in the appropriate place.
 - Submit the corrected program.
+
+8. Whenever possible, use the ID statement to identify observations using variable values such as an identification number, instead of the observation numbers in the OBS column.
