@@ -19,9 +19,11 @@ name:
 %let path = /folders/myfolders/cert;
 ```
 
-> N.B. the location of the path macro variable and the location of your downloaded SAS programs should be the same.
+> [!NOTE]
+> the location of the path macro variable and the location of your downloaded SAS programs should be the same.
 
-> Tip. when you end your SAS session, the path macro variable in `cre8data.sas` resets. Run `libname.sas` from the cert folder to restore the libraries.
+> [!TIP]
+> when you end your SAS session, the path macro variable in `cre8data.sas` resets. Run `libname.sas` from the cert folder to restore the libraries.
 
 # CHAPTER 2 BASIC CONCEPTS
 ## 2.1 THE BASICS OF THE SAS LANGUAGE
@@ -75,7 +77,8 @@ run;
 ### 2.1.6 PROCESSING SAS PROGRAMS
 When a SAS program is submitted for executing, SAS first validates the syntax then compiles the statements. At a step boundary (end of a step) SAS executes any statement that has not been previously executed and ends the step.
 
-> Tip. the RUN statement is not required between steps in a SAS program but it is a good practice because it makes the SAS program easier to read and the SAS log easier to understand when debugging.
+> [!TIP]
+> The RUN statement is not required between steps in a SAS program but it is a good practice because it makes the SAS program easier to read and the SAS log easier to understand when debugging.
 
 ### 2.1.7 LOG MESSAGES
 
@@ -172,7 +175,8 @@ validvarname = V7|upcase|any
 [SAS documentation for VALIDVARNAME = ](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lesysoptsref/p124dqdk8zoqu3n1r4nsfqu5vx52.htm).
 ___
 
-> N.B. If you use characters other than the ones that are valid when `VALIDVARNME=V7`, then you must express the variable name as a name literal (?) and set `VALIDVARNME=ANY`.
+> [!NOTE]
+> If you use characters other than the ones that are valid when `VALIDVARNME=V7`, then you must express the variable name as a name literal (?) and set `VALIDVARNME=ANY`.
 
 >CAUTION: The `VALIDVARNAME=ANY` system option enables compatibility with other DBMS variable naming conventions.
 
@@ -206,7 +210,8 @@ validmemname = compatible (default)|extend
 [SAS documentation for VALIDMEMNAME = ](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lesysoptsref/n10nwm6blrcrtmn0zdcwyxlwxfjh.htm).
 ___
 
-> N.B. If `VALIDMEMNAME = EXTEND`, SAS dataset names must be written as a SAS name literal.
+> [!NOTE]
+> If `VALIDMEMNAME = EXTEND`, SAS dataset names must be written as a SAS name literal.
 
 >CAUTION: The `VALIDVMEMNAME = EXTEND` system option enables compatibility with other DBMS dataset naming conventions.
 
@@ -260,7 +265,8 @@ An index is a separate file that you can create for a SAS data file in order to 
 ### 2.4.6 EXTENDED ATTRIBUTES
 Extended attributes are user-defined metadata that is defined for a dataset or for a variable.
 
-> Tip. you can use PROC CONTENTS to display dataset and variable extended attributes.
+> [!TIP]
+> you can use PROC CONTENTS to display dataset and variable extended attributes.
 
 [SAS documentation for PROC CONTENTS](https://documentation.sas.com/doc/en/proc/3.2/n1hqa4dk5tay0an15nrys1iwr5o2.htm).
 
@@ -291,7 +297,8 @@ libname libref engine “SAS-data-library”;
 [SAS documentation for LIBNAME statement](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lestmtsglobal/n1nk65k2vsfmxfn1wu17fntzszbp.htm).
 ___
 
-> N.B. For SAS 9, the default engine is V9, which works in all operating environments.
+> [!NOTE]
+> For SAS 9, the default engine is V9, which works in all operating environments.
 
 the LIBNAME statement below assigns the libref CERT to the SAS library `C:\Users\Student1\cert` in the Windows environment (1). When the default engine is used, you do not have to specify it in the LIBNAME statement.
 
@@ -299,7 +306,8 @@ the LIBNAME statement below assigns the libref CERT to the SAS library `C:\Users
 libname cert “C:\Users\Student1\cert”;                              (1)
 ```
 
-> Tip. You can use multiple LIBNAME statements to assign as many librefs as needed.
+> [!TIP]
+> You can use multiple LIBNAME statements to assign as many librefs as needed.
 
 ### 3.1.2 VERIFYING LIBREFS
 After assigning a libref, it is a good idea to check the SAS log to verify that the libref has been assigned successfully.
@@ -870,7 +878,8 @@ run;
 ```
 (1) the SAS keyword PRINT in PROC PRINT is spelled incorrectly. As a result, the PROC step fails.
 
-> Tip. Errors in your statements or data might not be evident when you look at results in the Results viewer. Review the messages in the SAS log each time you submit a SAS program.
+> [!TIP]
+> Errors in your statements or data might not be evident when you look at results in the Results viewer. Review the messages in the SAS log each time you submit a SAS program.
 
 In addition to correcting spelling mistakes, you might need to resolve other common syntax errors such as:
 - missing RUN statement
@@ -900,7 +909,8 @@ putlog "message";
 ```
 - *message* specifies the message you want to write to the SAS log. It can include character literals, variable names, formats and pointer controls.
 
-> N.B. You can precede your message text with WARNING, MESSAGE or NOTE to better identify the output in the SAS log.
+> [!NOTE]
+> You can precede your message text with WARNING, MESSAGE or NOTE to better identify the output in the SAS log.
 ___
 
 The PUTLOG statement can be used to write to the SAS log in both batch and interactive modes. If an external file is open for output (e.g. using a DATA step to create an Excel worksheet), use the PUTLOG statement to ensure that debugging messages are written to the SAS log and not the external file.
@@ -1008,7 +1018,8 @@ run;
 #### E.G. DATASET VARIABLES
 You can use a PUT statement to specify one or more dataset variables to be examined for that iteration of the DATA step (6).
 
-> N.B. When you write a variable in the PUT statement, only its value is written to the SAS log. To write both the variable name and its value to the log, add an equal sign to the variable name (6).
+> [!NOTE]
+> When you write a variable in the PUT statement, only its value is written to the SAS log. To write both the variable name and its value to the log, add an equal sign to the variable name (6).
 
 ```sas
 data work.loan01;
@@ -1038,7 +1049,8 @@ Each step in a SAS program is compiled and executed independently from every oth
 - a DATA or PROC statement, which indicates the beginning of a new step
 - a RUN or QUIT statement, which indicates the end of the current step
 
-> N.B. The QUIT statement ends some SAS procedures.
+> [!NOTE]
+> The QUIT statement ends some SAS procedures.
 
 ```sas
 data work.admitfee;
@@ -1051,7 +1063,8 @@ proc print data = work.admitfee;
 
 (8) The RUN statement is necessary at the end of the last step. If the RUN statement is omitted from the last step, the program might not complete processing and might produce unexpected results.
 
-> N.B. Although omitting a RUN statement is not technically an error it can produce unexpected results. A best practice is to always end a step with a RUN statement.
+> [!NOTE]
+> Although omitting a RUN statement is not technically an error it can produce unexpected results. A best practice is to always end a step with a RUN statement.
 
 ### 5.2.6 MISSING SEMICOLON
 One of the most common errors is a missing semicolon at the end of a statement (9).
@@ -1112,7 +1125,8 @@ N/A
 3. Insert the missing quotation mark in the appropriate place.
 4. Submit the corrected program.
 
-> Tip. You can also use the above method in the Windows and UNIX operating environments.
+> [!TIP]
+> You can also use the above method in the Windows and UNIX operating environments.
 
 ### 5.2.12 SEMANTIC ERROR: INVALID OPTION
 An invalid option error occurs when you specify an option that is not valid in a particular statement (11).
@@ -1320,7 +1334,8 @@ To reset the number of the last observation to process, you can specify the defa
 options obs = max;
 ```
 
-> CAUTION: Each of these options applies to every input dataset that is used in a program or a SAS process because a sytem option sets the preference for the SAS session.
+> [!CAUTION]
+> Each of these options applies to every input dataset that is used in a program or a SAS process because a sytem option sets the preference for the SAS session.
 
 ### 6.3.10 E.G. FIRSTOBS= AND OBS= OPTIONS
 
@@ -1358,7 +1373,8 @@ Using the FIRSTOBS= or OBS= system options determines the first or last observat
 
 To affect any single file, use FIRSTOBS= or OBS= as dataset options instead of using them as system options.
 
-> Tip. A FIRSTOBS= or OBS= specification from a dataset option overrides the corresponding FIRSTOBS= or OBS= system option, but only for that DATA step.
+> [!TIP]
+> A FIRSTOBS= or OBS= specification from a dataset option overrides the corresponding FIRSTOBS= or OBS= system option, but only for that DATA step.
 
 ### 6.3.12 E.G. FIRSTOBS= AND OBS= AS DATASET OPTIONS
 As shown in the previous example (7), the program processes only observations 10 through 15, for a total of 6 observations.
@@ -1383,7 +1399,8 @@ The SORT procedure does the following:
 - can sort in ascending or descending order
 - treats missing values as the smallest possible values
 
-> N.B. PROC SORT does not generate printed output.
+> [!NOTE]
+> PROC SORT does not generate printed output.
 
 ___
 ##### Syntax. PROC SORT step
@@ -1400,7 +1417,8 @@ run;
 - the *DESCENDING* option in the BY statement sorts observations in descending order. If you have more than one variable in the BY statement, DESCENDING applies only to the variable that immediately follows it.
 ___
 
-> CAUTION: If you do use the OUT= option, PROC SORT overwrites the dataset that is specified in the DATA= option.
+> [!CAUTION]
+> If you do use the OUT= option, PROC SORT overwrites the dataset that is specified in the DATA= option.
 
 ### 6.4.2 E.G PROC 
 
@@ -1456,8 +1474,6 @@ run;
 
 Column totals appear at the end of the report in the same format as the values of the variables.
 
-> Note. If you specify the same variable in the VAR statement and the SUM statement, you can omit the variable name in the VAR statement.
-
 > [!NOTE]
 > If you specify the same variable in the VAR statement and the SUM statement, you can omit the variable name in the VAR statement.
 
@@ -1477,7 +1493,8 @@ by <descending> by-variable1 <...<descending><by-variablen>> <notsorted>;
 - the NOTSORTED option specifies that the observations in the dataset that have the same BY values are group together but are not necessarily sorted in alphabetical or numeric order.
 ___
 
-> Note. THE NOTSORTED option applies to all of the varaibles in the BY statement.
+> [!NOTE]
+> THE NOTSORTED option applies to all of the varaibles in the BY statement.
 
 When you sort the dataset, you must used the same BY variable in PROC SORT as you do in PROC PRINT.
 
@@ -1534,7 +1551,8 @@ pageby by-variable;
 - *by-variable* identifies a variable that appears in the BY statement in the PROC PRINT step. PROC PRINT begins printing a new page if the value of the BY variable changes or if the value of any BY variable that precedes it in the BY statement changes.
 ___
 
-> Note. The variable specified in the PAGEBY statement must also be specified in the BY statement in the PROC PRINT step.
+> [!NOTE]
+> The variable specified in the PAGEBY statement must also be specified in the BY statement in the PROC PRINT step.
 
 ### 6.5.7 E.G. PAGEBY STATEMENT
 The following example used the PAGEBY statement to print the BY groups for the variable ACTLEVEL on separate pages (12).
@@ -1555,16 +1573,184 @@ run;
 ```
 ## 6.6 SPECIFYING TITLES AND FOOTNOTES IN PROCEDURE OUTPUT
 ### 6.6.1 TITLE AND FOOTNOTE STATEMENTS
+To make your report more meaningful and self-explanatory, you can assign up to 10 titles with procedrue output by using TITLE statements before the PROC step. Likewise, you can specify up to 10 footnotes by using FOOTNOTE statements before the PROC step.
+
+> [!TIP]
+> Because TITLE and FOOTNOTE statements are global statements, place them anywhere within or before the PRINT procedure. Titles and footnotes are assigned as soon TITLE or FOOTNOTE statements are read; they apply to all subsequent output.
+
+___
+##### Syntax. TITLE, and FOOTNOTE statements
+
+```sas
+title<n> 'text';
+footnote<n> 'text';
+```
+
+- *n* is a number from1 to 10 that specifies the title or footnote line
+- *'text'* is the actual title or footnote to display
+
+The keyword TITLE is equivalent to TITLE1. Likewise, FOOTNOTE is equivalent to FOOTNOTE1. If you do not specify a title, the default title is 'The SAS System'.
 
 ### 6.6.2 E.G. CREATING TITLES
+In the following example, the two TITLE statements are specified for lines 1 and 3 (13). These two TITLE statements define titles for the PROC PRINT output. YOu can create a blank like between two titles by skipping a number in the TITLE statement.
+
+```sas
+title1 'Heart Rates for Patients with:';
+title3 'Increased Stress Tolerance Levels';                         (13)
+
+proc print data = cert.stress;
+    var resthr maxhr rechr;
+    where tolerance = 'I';
+run;
+```
+
 ### 6.6.3 E.G. CREATING FOOTNOTES
+In the following example, the two FOOTNOTE statements are specified for lines 1 and 3 (14). These two FOOTNOTE statements define footnotes for the PROC PRINT output. Since there is no FOOTNOTE2, a blank line is inserted between FOOTNOTE1 and FOOTNOTE3 in the output.
+
+```sas
+footnote1 'Data from Treadmill Tests';
+footnote3 '1st Quarter Admissions';                                 (14)
+
+proc print data = cert.stress;
+    var resthr maxhr rechr;
+    where tolerance = 'I';
+run;
+```
 ### 6.6.4 MODIFYING AND CANCELING TITLES AND FOOTNOTES
+As global statements, the TITLE and FOOTNOTE statements remain in effect until you modify the statements, cancel the statements or end your SAS session. In the following example, the titles and footnoes that are assigned in the PROC PRINT step also appear in the output for the PROC MEANS step.
+
+```sas
+title1 'Heart Rates for Patients with:';
+title3 'Increased Stress Tolerance Levels';
+
+footnote1 'Data from Treadmill Tests';
+footnote3 '1st Quarter Admissions';     
+
+proc print data = cert.stress;
+    var resthr maxhr rechr;
+    where tolerance = 'I';
+run;
+
+proc means data = cert.stress;
+    where tolerance = 'I';
+    var resthr maxhr;
+run;
+```
+
+Redefining a title or footnote line cancel any higher numbered title or footnote lines, respectively. In the example below, defining a title for line 2 in the second report automatically cancels title line3 (15).
+
+```sas
+title1 'Heart Rates for Patients with:';
+title3 'Participation in Exercise Therapy';
+
+footnote1 'Data from Treadmill Tests';
+footnote3 '1st Quarter Admissions';
+
+proc print data = cert.therapy;
+    var swim walkjogrun aerclass;
+run;
+
+title2 'Report for March';                                          (15)
+
+proc print data = cert.therapy;
+run;
+```
+
+To cancel all previous titles or footnotes, specify a null TITLE or FOOTNOTE statment (16).
+
+```sas
+title1;                                                             (16)
+
+footnote1 'Data from Treadmill Tests';
+footnote3 '1st Quarter Admissions';
+
+proc print data = cert.stress;
+    var resthr maxhr rechr;
+    where tolerance = 'I';
+run;
+
+footnote1;                                                          (16)
+
+proc means data = cert.stress;
+    where tolerance = 'I';
+    var resthr maxhr;
+run;
+```
 ## 6.7 ASSIGNING DESCRIPTIVE LABELS
 ### 6.7.1 TEMPORARILY ASSIGNING LABELS TO VARIABLES
+To enhance your PROC PRINT by labeling columns:
+- use the LABEL statement to assign a descriptive label to a variable
+- use the LABEL option in the PROC PRINT statement to specify that the labels be displayed
+
+___
+##### Syntax. LABEL statement
+
+```sas
+label   variable1 = 'label1'
+        variable2 = 'label2'
+        ...
+;
+```
+
+- labels can be up to 256 characters long. Enclose the label in quotation marks.
+
+> [!TIP]
+> The LABEL statement applies only to the PROC step in which it appears.
+___
+
 ### 6.7.2 E.G. USING THE LABEL OPTION IN THE PROC PRINT STATEMENT
+In the PROC PRINT step below, the variable name WALKJOBRUN is displayted with the label Walk/Jog/Run (17).
+
+```sas
+proc print data = cert.therapy label;
+    label walkjogrun = 'Walk/Jog/Run';                              (17)
+run;
+```
+
+If you omit the LABEL option in the PROC PRINT statement, PROC PRINT uses the name of the column heading, WALKJOBRUN, even though you specified a value for the variable.
+
 ### 6.7.3 E.G. USING MULTIPLE LABEL STATEMENTS
+The following example illustrates the use of multiple LABEL statements.
+
+```sas
+proc print data = cert.admit label;
+    var age height;
+    label age    = 'Age of Patient';
+    label height = 'Height in Inches';
+run;
+```
+
 ### 6.7.4 E.G. USING A SINGLE LABEL STATEMENT
+You can also assign multiple labels using a single LABEL statement.
+
+```sas
+roc print data = cert.admit label;
+    var actlevel height weight;
+    label   actlevel = 'Activity Level'
+            height   = 'Height in Inches'
+            weight   = 'Weight in Pounds'
+    ;
+run;
+```
 ## 6.8 USING PERMANENTLY ASSIGNED LABELS
+When you use a LABEL statement within a PROC step, the lavel applies only to the output from that step.
+
+Permanent labels can be assigned in teh DATA step. These lavels are saved within the dataset, and theyc an be reused by procedures that reference the dataset.
+
+```sas
+data cert.paris;
+    set cert.laguardia;
+    where dest = 'PAR' and (boarded = 155 or boarded = 146);
+
+    label date = 'Departure Date';
+run;
+
+proc print data = cert.paris label;                                 (18)
+    var date des boarded;
+run;
+```
+
+Notice that the PROC PRINT statement still requires the LABEL option in order to display the permanent labels (18). Other SAS procedures display permanently assigned labels without additonal statements or options.
 
 # CHAPTER 99 GOOD PROGRAMMING PRACTICE
 1. Always use two-level names for the SAS datasets, even those in the WORK library.
@@ -1649,3 +1835,29 @@ run;
 - Submit the corrected program.
 
 8. Whenever possible, use the ID statement to identify observations using variable values such as an identification number, instead of the observation numbers in the OBS column.
+
+9. You can create a blank like between two titles by skipping a number in the TITLE statements but it is preferable to have an explicit null TITLE statement for the blank line.
+
+```sas
+title1 'Heart Rates for Patients with:';
+title2;
+title3 'Increased Stress Tolerance Levels';                         
+
+proc print data = cert.stress;
+    var resthr maxhr rechr;
+    where tolerance = 'I';
+run;
+```
+
+10. You can create a blank like between two footnotes by skipping a number in the FOOTNOTES statements but it is preferable to have an explicit null FOOTNOTE statement for the blank line.
+
+```sas
+footnote1 'Data from Treadmill Tests';
+footnote2;
+footnote3 '1st Quarter Admissions';                                
+
+proc print data = cert.stress;
+    var resthr maxhr rechr;
+    where tolerance = 'I';
+run;
+```
