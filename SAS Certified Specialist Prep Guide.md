@@ -1746,7 +1746,7 @@ data cert.paris;
 run;
 
 proc print data = cert.paris label;                                 (18)
-    var date des boarded;
+    var date dest boarded;
 run;
 ```
 
@@ -1836,7 +1836,7 @@ run;
 
 8. Whenever possible, use the ID statement to identify observations using variable values such as an identification number, instead of the observation numbers in the OBS column.
 
-9. You can create a blank like between two titles by skipping a number in the TITLE statements but it is preferable to have an explicit null TITLE statement for the blank line.
+9. You can create a blank like between two titles by skipping a number in the TITLE statements but it is preferable to have an explicit null TITLE statement for the blank line. Same goes for footnotes and the FOOTNOTE statements.
 
 ```sas
 title1 'Heart Rates for Patients with:';
@@ -1848,16 +1848,5 @@ proc print data = cert.stress;
     where tolerance = 'I';
 run;
 ```
-
-10. You can create a blank like between two footnotes by skipping a number in the FOOTNOTES statements but it is preferable to have an explicit null FOOTNOTE statement for the blank line.
-
-```sas
-footnote1 'Data from Treadmill Tests';
-footnote2;
-footnote3 '1st Quarter Admissions';                                
-
-proc print data = cert.stress;
-    var resthr maxhr rechr;
-    where tolerance = 'I';
-run;
-```
+> [!DEFN]
+> Test
