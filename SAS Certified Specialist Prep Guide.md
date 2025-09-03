@@ -631,6 +631,8 @@ data SAS-dataset-1 <…SAS-dataset-n>;
 ```
 
 - *SAS-dataset* names (in the format *libref.filename*) the dataset(s) to be created.
+
+[SAS documentation for DATA](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lestmtsref/p10bvg3wauedhan1qly0hiokirlv.htm)
 ___
 
 ### 4.4.2 SPECIFYING THE IMPORTED DATA WITH THE SET STATEMENT
@@ -746,6 +748,8 @@ libname <libref> xlsx <“physical-path-and-filename.xlsx”><options>;
     - Important: the engine name XLSX is required.
 - *“physical-path-and-filename.xlsx”* is the physical location of the Excel workbook.
     - Note: the XLSX engine requires quotation marks for the *physical-path-and-filename.xlsx*.
+
+[SAS documentation for SAS/ACCESS LIBNAME](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/acpcref/n1wvmggexroxgyn17rp61jml3cvn.htm)
 ___
 
 ### 4.6.4 REFERENCING AN EXCEL WORKBOOK
@@ -827,6 +831,8 @@ output <SAS-dataset(s)>;
 - *SAS-dataset(s)* names the dataset(s) to which the observation is written. All dataset names that are specified in the OUTPUT statement must all appear in the DATA statement.
 
 Using an OUTPUT statement without a following dataset name causes the current observation to be written to all datasets that are specified in the DATA statement.
+
+[SAS documentation for OUTPUT in DATA step](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lestmtsref/n1lltvbis7ye1an1eryo4leh2mck.htm)
 ___
 
 With an OUTPUT statement, your program now writes a single observation to output, observation 5 (1).
@@ -911,6 +917,8 @@ putlog "message";
 
 > [!NOTE]
 > You can precede your message text with WARNING, MESSAGE or NOTE to better identify the output in the SAS log.
+
+[SAS documentation for PUTLOG](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lestmtsref/n05jha8tsrpanyn19m05ss7ltv6e.htm)
 ___
 
 The PUTLOG statement can be used to write to the SAS log in both batch and interactive modes. If an external file is open for output (e.g. using a DATA step to create an Excel worksheet), use the PUTLOG statement to ensure that debugging messages are written to the SAS log and not the external file.
@@ -982,6 +990,8 @@ put specification(s);
 ```
 
 - *specification(s)* specifies what is written, how it is written and where it is written. 
+
+[SAS documentation for PUT](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/lestmtsref/n1spe7nmkmi7ywn175002rof97fv.htm)
 ___
 
 #### E.G. USING THE PUT STATEMENT
@@ -1162,6 +1172,8 @@ run;
 ``` 
 
 - *SAS-dataset* is the name of the SAS dataset to be printed.
+
+[SAS documentation for PROC PRINT](https://documentation.sas.com/doc/en/pgmsascdc/9.4_3.5/proc/p10qiuo2yicr4qn17rav8kptnjpu.htm).
 ___
 
 ```sas
@@ -1174,7 +1186,7 @@ run;
 Notice the layout of the default report:
 - all observations and variables in the dataset are printed
 - a column of observation numbers appears on the far left
-- variable and observations appear in the order in which they occurr in the dataset.
+- variables and observations appear in the order in which they occurr in the dataset.
 
 ## 6.2 SELECTING VARIABLES
 ### 6.2.1 THE VAR STATEMENT
@@ -1220,7 +1232,7 @@ ___
 id variable(s);
 ```
 
-- *variable(s)* specifies one or more variables to print whose value is used instead of observation number at the begiining of each row of the report.
+- *variable(s)* specifies one or more variables to print whose value is used instead of observation number at the beginning of each row of the report.
 ___
 
 ### 6.3.2 E.G. ID STATEMENT
@@ -1243,7 +1255,7 @@ run;
 ```
 
 ### 6.3.4 SELECTING OBSERVATIONS
-By default, a PROC PRINT step lists all the observations in a dataset. You can control which observations are printed by adding a WHERE statement to your PROC PRINT step (4). If multiple WHERE statements are issued, only the last statement is processed;
+By default, a PROC PRINT step lists all the observations in a dataset. You can control which observations are printed by adding a WHERE statement to your PROC PRINT step (4). If multiple WHERE statements are issued, only the last statement is processed.
 
 ___
 ##### Syntax. WHERE statement
@@ -1284,10 +1296,10 @@ The CONTAINS operator selects observations that includes the specified substring
 ### 6.3.7 SPECIFYING COMPOUND WHERE EXPRESSIONS
 You can also use WHERE statements to select observations that meet multiple conditions. To link a sequence of expressions into compound expressions, you use logical operators.
 ### 6.3.8 E.G. WHERE STATEMENTS
-- You can use compound expressions linke these in your WHERE statements:
+- You can use compound expressions like these in your WHERE statements:
 
 ```sas
-where age <=55 and pulse > 75;
+where age <= 55 and pulse > 75;
 where area = 'A' or region = 'S';
 where ID > '1050' and state = 'NC';
 ```
@@ -1335,7 +1347,7 @@ options obs = max;
 ```
 
 > [!CAUTION]
-> Each of these options applies to every input dataset that is used in a program or a SAS process because a sytem option sets the preference for the SAS session.
+> Each of these options applies to every input dataset that is used in a program or a SAS process because a system option sets the preference for the SAS session.
 
 ### 6.3.10 E.G. FIRSTOBS= AND OBS= OPTIONS
 
@@ -1355,10 +1367,10 @@ proc print data = cert.heart;
 run;
 ```
 
-The FIRSTOBS=1 option resets the FIRSTOBS= option to the default value and reads the first observations in the dataset. When you specify OBS=10 in the OPTIONS statement, SAS reads through the 10th observation.
+The FIRSTOBS=1 option resets the FIRSTOBS= option to the default value and reads the first observation in the dataset. When you specify OBS=10 in the OPTIONS statement, SAS reads through the 10th observation.
 
 ```sas
-options firstobs = 10 obs = 15;                                       (7)
+options firstobs = 10 obs = 15;                                     (7)
 
 proc print data = cert.heart;
 run;
@@ -1367,7 +1379,7 @@ run;
 When you set FIRSTOBS=10 and OBS=15, the program processes only observations 10 through 15 (7).
 
 ### 6.3.11 USING FIRSTOBS= AND OBS= FOR SPECIFIC DATASETS
-Using the FIRSTOBS= or OBS= system options determines the first or last observation, respectively, that is read for all steps for the duration of your current SAS session or unitl you change the setting. However, you can still do the following:
+Using the FIRSTOBS= or OBS= system options determines the first or last observation, respectively, that is read for all steps for the duration of your current SAS session or until you change the setting. However, you can still do the following:
 - override these options to a specific dataset only
 - apply these options to a specific dataset only
 
@@ -1383,13 +1395,14 @@ You can create the same output by specifying FIRSTOBS= and OBS= as dataset optio
 
 ```sas
 options firstobs = 10 obs = 15;
+
 proc print data = clinic.heart(firstobs=20 obs=30);                 (8)
 run;
 ```
 
 ## 6.4 SORTING DATA
 ### 6.4.1 THE SORT PROCEDURE
-By default, PROC PRINT lists observations in the order in which they appear in your dataset. To sort your report based on valies of a variable, you must use PROC SORT to sort your data before unsing the PRINT procedure to create reports from the data.
+By default, PROC PRINT lists observations in the order in which they appear in your dataset. To sort your report based on values of a variable, you must use PROC SORT to sort your data before using the PRINT procedure to create reports from the data.
 
 The SORT procedure does the following:
 - rearranges the observations in a SAS dataset
@@ -1418,9 +1431,9 @@ run;
 ___
 
 > [!CAUTION]
-> If you do use the OUT= option, PROC SORT overwrites the dataset that is specified in the DATA= option.
+> If you do not use the OUT= option, PROC SORT overwrites the dataset that is specified in the DATA= option.
 
-### 6.4.2 E.G PROC 
+### 6.4.2 E.G PROC SORT
 
 ```sas
 proc sort data = cert.admit out = work.wgtadmit;                    (9)
@@ -1450,7 +1463,7 @@ run;
 
 ## 6.5 GENERATING COLUMN TOTALS
 ### 6.5.1 THE SUM STATEMENT
-To produce column totals for numeric variables, you cna list the variables to be summed in a SUM statement in your PROC PRINT step
+To produce column totals for numeric variables, you can list the variables to be summed in a SUM statement in your PROC PRINT step.
 
 ___
 ##### Syntax. SUM statement
@@ -1462,7 +1475,7 @@ sum variables(s);
 - *variable(s)* is one or more numeric variable names, separated by blanks
 ___
 
-The SUM statement in the following PROC PRINT step requests column totlas for the variable BALANCEDUE (11):
+The SUM statement in the following PROC PRINT step requests column totals for the variable BALANCEDUE (11):
 
 ```sas
 proc print data = cert.insure;
@@ -1490,13 +1503,13 @@ by <descending> by-variable1 <...<descending><by-variablen>> <notsorted>;
 
 - *by-variable* specifies a variable that the procedure uses to form BY groups. You can specify more than one variable, separated by blanks
 - the DESCENDING option specifies that the dataset is sorted in descending order by the variable that immediately follows
-- the NOTSORTED option specifies that the observations in the dataset that have the same BY values are group together but are not necessarily sorted in alphabetical or numeric order.
+- the NOTSORTED option specifies that the observations in the dataset that have the same BY values are grouped together but are not necessarily sorted in alphabetical or numeric order.
 ___
 
 > [!NOTE]
-> THE NOTSORTED option applies to all of the varaibles in the BY statement.
+> THE NOTSORTED option applies to all of the variables in the BY statement.
 
-When you sort the dataset, you must used the same BY variable in PROC SORT as you do in PROC PRINT.
+When you sort the dataset, you must use the same BY variable in PROC SORT as you do in PROC PRINT.
 
 ### 6.5.3 E.G. SUM STATEMENT
 The following example uses the SUM statement and the BY statement to generate subtotals for each BY group and a sum of all the subtotals of the FEE variable.
@@ -1539,7 +1552,7 @@ run;
 ```
 
 ### 6.5.6 CREATING SUBTOTALS ON SEPARATE PAGES
-As another enhacement to your PROC PRINT report, you can request that each BY group be printed on a separate page by using the PAGEBY statement.
+As another enhancement to your PROC PRINT report, you can request that each BY group be printed on a separate page by using the PAGEBY statement.
 
 ___
 ##### Syntax. PAGEBY statement
@@ -1573,7 +1586,7 @@ run;
 ```
 ## 6.6 SPECIFYING TITLES AND FOOTNOTES IN PROCEDURE OUTPUT
 ### 6.6.1 TITLE AND FOOTNOTE STATEMENTS
-To make your report more meaningful and self-explanatory, you can assign up to 10 titles with procedrue output by using TITLE statements before the PROC step. Likewise, you can specify up to 10 footnotes by using FOOTNOTE statements before the PROC step.
+To make your report more meaningful and self-explanatory, you can assign up to 10 titles with procedure output by using TITLE statements before the PROC step. Likewise, you can specify up to 10 footnotes by using FOOTNOTE statements before the PROC step.
 
 > [!TIP]
 > Because TITLE and FOOTNOTE statements are global statements, place them anywhere within or before the PRINT procedure. Titles and footnotes are assigned as soon TITLE or FOOTNOTE statements are read; they apply to all subsequent output.
@@ -1586,7 +1599,7 @@ title<n> 'text';
 footnote<n> 'text';
 ```
 
-- *n* is a number from1 to 10 that specifies the title or footnote line
+- *n* is a number from 1 to 10 that specifies the title or footnote line
 - *'text'* is the actual title or footnote to display
 
 The keyword TITLE is equivalent to TITLE1. Likewise, FOOTNOTE is equivalent to FOOTNOTE1. If you do not specify a title, the default title is 'The SAS System'.
@@ -1617,7 +1630,7 @@ proc print data = cert.stress;
 run;
 ```
 ### 6.6.4 MODIFYING AND CANCELING TITLES AND FOOTNOTES
-As global statements, the TITLE and FOOTNOTE statements remain in effect until you modify the statements, cancel the statements or end your SAS session. In the following example, the titles and footnoes that are assigned in the PROC PRINT step also appear in the output for the PROC MEANS step.
+As global statements, the TITLE and FOOTNOTE statements remain in effect until you modify the statements, cancel the statements or end your SAS session. In the following example, the titles and footnotes that are assigned in the PROC PRINT step also appear in the output for the PROC MEANS step.
 
 ```sas
 title1 'Heart Rates for Patients with:';
@@ -1687,8 +1700,8 @@ ___
 
 ```sas
 label   variable1 = 'label1'
-        variable2 = 'label2'
-        ...
+        <variable2 = 'label2'
+        ...>
 ;
 ```
 
@@ -1733,9 +1746,9 @@ roc print data = cert.admit label;
 run;
 ```
 ## 6.8 USING PERMANENTLY ASSIGNED LABELS
-When you use a LABEL statement within a PROC step, the lavel applies only to the output from that step.
+When you use a LABEL statement within a PROC step, the label applies only to the output from that step.
 
-Permanent labels can be assigned in teh DATA step. These lavels are saved within the dataset, and theyc an be reused by procedures that reference the dataset.
+Permanent labels can be assigned in the DATA step. These labels are saved within the dataset, and they can be reused by procedures that reference the dataset.
 
 ```sas
 data cert.paris;
@@ -1848,5 +1861,3 @@ proc print data = cert.stress;
     where tolerance = 'I';
 run;
 ```
-> [!DEFN]
-> Test
